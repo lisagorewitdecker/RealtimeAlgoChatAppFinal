@@ -21,7 +21,6 @@
     "release:settings": "pnpm --filter @workspace/scripts run release:settings",
     "release:validate": "pnpm run release:settings && pnpm --filter @workspace/api-server run test:e2e:moderation-recovery && pnpm --filter @workspace/api-server run test:e2e:launch-smoke && pnpm --filter @workspace/api-server run test:e2e:auth-layout && pnpm --filter @workspace/api-server run test:e2e:home-bar && pnpm --filter @workspace/api-server run test:e2e:hosted-home-bar && pnpm --filter @workspace/api-server run test:e2e:banned-room && pnpm --filter @workspace/api-server run test:e2e:moderation && pnpm --filter @workspace/api-server run test:e2e:moderation-timeout"
   },
-
   "checksOutsideFullRun": {
     "check:debugger": "run as the expo-debugger workflow: it needs this workspace's Nix desktop libraries and downloads React Native's DevTools shell, neither of which `pnpm run test` has",
     "check:fonts": "run as the chat-app-fonts workflow: it builds the published app and serves the output to fetch every font, a release-time run rather than a per-change one"
@@ -30,5 +29,8 @@
   "devDependencies": {
     "prettier": "^3.9.6",
     "typescript": "~7.0.2"
+  },
+  "dependencies": {
+    "newrelic-react-native-agent": "^1.9.7"
   }
 }

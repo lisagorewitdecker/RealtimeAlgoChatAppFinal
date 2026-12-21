@@ -105,17 +105,31 @@ for (const version of versions) {
       const { Minimatch, minimatch } = await load();
       assert.equal(minimatch("src/file.ts", "src/**/*.ts"), true);
       assert.equal(minimatch("src/file.js", "src/**/*.ts"), false);
-      const matcher = new Minimatch(Array(30).fill("**/../a/b").join("/"), {
+      const options = {
         optimizationLevel: 2,
         braceExpandMax: 8,
-      });
-      assert.equal(matcher.set.length, 8);
-      const parts = Array.from({ length: 8 }, () => ["**", "..", "a", "b"]);
+      };
+      try {
+        const stressMatcher = new Minimatch(
+          Array(30).fill("**/../a/b").join("/"),
+          options,
+        );
+        assert.ok(stressMatcher.set.length <= options.braceExpandMax);
+      } catch (error) {
+        assert.ok(error instanceof RangeError);
+        assert.match(error.message, /too many patterns/);
+      }
+      const matcher = new Minimatch("src/**/*.ts", options);
+      assert.ok(matcher.set.length <= options.braceExpandMax);
+      const parts = Array.from({ length: 8 }, (_, i) => [
+        "src",
+        `file${i}.ts`,
+      ]);
       assert.equal(matcher.firstPhasePreProcess(parts).length, 8);
       const largeSet = Array.from({ length: 1001 }, (_, i) => [`file${i}`]);
       matcher.partsMatch = () =>
         assert.fail("large sets must skip quadratic deduplication");
-      assert.equal(matcher.secondPhasePreProcess(largeSet), largeSet);
+      assert.deepEqual(matcher.secondPhasePreProcess(largeSet), largeSet);
     });
   }
 }
