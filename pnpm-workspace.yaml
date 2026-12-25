@@ -90,11 +90,19 @@ peerDependencyRules:
     "@clerk/shared>react": 19.2.3
     "@clerk/shared>react-dom": 19.2.3
 
-onlyBuiltDependencies:
-  - '@swc/core'
-  - esbuild
-  - msw
-  - unrs-resolver
+# pnpm 11+ replaced onlyBuiltDependencies with allowBuilds. Every dependency
+# with an install script needs an explicit decision, or `pnpm install` fails
+# with ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  msw: true
+  unrs-resolver: true
+  # Ships prebuilt platform binaries; its script only builds from source as a fallback.
+  '@parcel/watcher': false
+  browser-tabs-lock: false
+  # Only prints a funding message.
+  core-js: false
 
 packageExtensions:
   # react-native-worklets dynamically loads this Babel package without declaring it.

@@ -117,8 +117,10 @@ function createBrowserHarness(connected: boolean) {
 
 function inlineScripts(html: string): string[] {
   return [
-    ...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script(?:\s+[^>]*)?>/gi),
-  ].map((match) => match[1]!);
+    ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script(?:\s+[^>]*)?>/gi),
+  ]
+    .filter((match) => !/\bsrc\s*=/i.test(match[1]!))
+    .map((match) => match[2]!);
 }
 
 function sandboxArguments(roomId = "test-room") {
