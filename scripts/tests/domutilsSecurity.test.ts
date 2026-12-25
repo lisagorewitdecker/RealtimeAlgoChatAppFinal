@@ -24,7 +24,7 @@ const cssSelectRequire = createRequire(svgRequire.resolve("css-select"));
 const domutilsRequire = createRequire(cssSelectRequire.resolve("domutils"));
 const domhandlerRequire = createRequire(cssSelectRequire.resolve("domhandler"));
 const cssSelect = cssSelectRequire("css-select") as {
-  selectAll: (query: string, nodes: DomNode[]) => DomNode[];
+  default: (query: string, nodes: DomNode[]) => DomNode[];
 };
 const domutils = domutilsRequire("domutils") as {
   textContent: (node: DomNode | DomNode[]) => string;
@@ -63,7 +63,17 @@ function deepChain(depth: number): { root: DomNode; leaf: DomNode } {
   return { root, leaf };
 }
 
-test("react-native-svg resolves the patched domutils 3.2.2", () => {
+test("react-native-svg resolves css-select 7 and domutils 4.1 or later", () => {
+  const cssSelectPackagePath = resolve(
+    dirname(cssSelectRequire.resolve("css-select")),
+    "..",
+    "package.json",
+  );
+  const { version: cssSelectVersion } = JSON.parse(
+    readFileSync(cssSelectPackagePath, "utf8"),
+  ) as { version: string };
+  assert.match(cssSelectVersion, /^7\./);
+
   const packageJsonPath = resolve(
     dirname(domutilsRequire.resolve("domutils")),
     "..",
@@ -73,14 +83,19 @@ test("react-native-svg resolves the patched domutils 3.2.2", () => {
     version: string;
   };
 
-  assert.equal(version, "3.2.2");
+  const [major, minor] = version.split(".").map(Number);
+  assert.ok(
+    major > 4 || (major === 4 && minor! >= 1),
+    `domutils ${version} is vulnerable`,
+  );
 });
 
-test("css-select's default adapter still works when required from CommonJS", () => {
+test("css-select's default export works through CommonJS require(esm)", () => {
   const target = new Element("span", { class: "target" }, [new Text("ok")]);
   const root = new Element("div", {}, [target]);
 
-  assert.deepEqual(cssSelect.selectAll(".target", [root]), [target]);
+  assert.equal(typeof cssSelect.default, "function");
+  assert.deepEqual(cssSelect.default(".target", [root]), [target]);
 });
 
 test("text extraction does not overflow on deeply nested documents (GHSA-f3vc-4w2g-4762)", () => {
@@ -114,7 +129,7 @@ test("find and findAll keep document order with a constant-time stack (GHSA-qx47
   append(root, last);
 
   assert.deepEqual(
-    cssSelect.selectAll("a, b, c", [root]).map((node) => node.name),
+    cssSelect.default("a, b, c", [root]).map((node) => node.name),
     ["a", "b", "c"],
   );
 });
