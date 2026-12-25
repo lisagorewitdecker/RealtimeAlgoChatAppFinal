@@ -8,6 +8,7 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
 import { requireAuth, type AuthRequest } from "../middlewares/requireAuth";
+import { apiRateLimit } from "../middlewares/rateLimit";
 import { isAdmin } from "../lib/accountAccess";
 import { db } from "@workspace/db";
 import { roomsTable, roomMembersTable, messagesTable, sandboxStatesTable, roomKeyEnvelopesTable, roomBansTable } from "@workspace/db";
@@ -15,6 +16,7 @@ import { eq, and, isNull, or, gt, count, max } from "drizzle-orm";
 import { closeRoom } from "../socket";
 
 const router = Router();
+router.use(apiRateLimit);
 
 async function requireAdmin(req: Request, res: Response): Promise<boolean> {
   const userId = (req as AuthRequest).userId;

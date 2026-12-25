@@ -10,10 +10,12 @@ import {
 import { isAdmin } from "../lib/accountAccess";
 import { isProfileAvatar } from "../lib/profileAvatars";
 import { requireAuthorizedUser } from "../lib/requireAccountAccess";
+import { apiRateLimit } from "../middlewares/rateLimit";
 import { deleteAccount } from "../lib/accountDeletion";
 import { disconnectAccountUser } from "../socket";
 
 const router = Router();
+router.use(apiRateLimit);
 
 router.get("/", async (req, res, next) => {
   const userId = await requireAuthorizedUser(req, res);

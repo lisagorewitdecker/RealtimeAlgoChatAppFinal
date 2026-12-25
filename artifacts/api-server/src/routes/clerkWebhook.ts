@@ -2,6 +2,7 @@ import { verifyWebhook } from "@clerk/express/webhooks";
 import { Router } from "express";
 import { syncModeratorProfileAfterIdentityChange } from "../lib/accountProfile";
 import { inspectClerkWebhookSigningSecret } from "../lib/clerkWebhookSecret";
+import { webhookRateLimit } from "../middlewares/rateLimit";
 
 // Single source of truth for where Clerk delivers webhooks, relative to the
 // API router's mount point (API_MOUNT_PATH in routes/index.ts). app.ts
@@ -11,6 +12,7 @@ import { inspectClerkWebhookSigningSecret } from "../lib/clerkWebhookSecret";
 export const CLERK_WEBHOOK_ROUTE = "/webhooks/clerk";
 
 const router = Router();
+router.use(webhookRateLimit);
 
 router.post("/", async (req, res, next) => {
   let event;

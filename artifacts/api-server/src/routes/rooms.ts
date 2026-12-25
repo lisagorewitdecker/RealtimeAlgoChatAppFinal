@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from "express";
 import { getAccountProfile } from "../lib/accountProfile";
 import { createRoomAccessCapability, type RoomAccessPurpose } from "../lib/roomAccess";
 import { requireAuthorizedUser } from "../lib/requireAccountAccess";
+import { apiRateLimit } from "../middlewares/rateLimit";
 import { buildCallHtml, buildSandboxHtmlWithAssistant } from "./roomDocuments";
 import { closeRoom, getRooms } from "../socket";
 import { db, roomsTable } from "@workspace/db";
@@ -9,6 +10,7 @@ import { eq } from "drizzle-orm";
 import { isAdmin } from "../lib/accountAccess";
 
 const router = Router();
+router.use(apiRateLimit);
 const DEFAULT_AVATAR_EMOJI = "🧑‍💻";
 
 router.get("/", async (req, res) => {

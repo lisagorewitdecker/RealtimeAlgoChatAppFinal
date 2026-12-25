@@ -24,6 +24,7 @@ import {
   revokeModerator,
 } from "../lib/moderatorStore";
 import { requireAuthorizedUser } from "../lib/requireAccountAccess";
+import { apiRateLimit } from "../middlewares/rateLimit";
 import {
   disconnectBannedUser,
   kickRoomMember,
@@ -57,6 +58,7 @@ const MODERATOR_LIST_UNAVAILABLE =
   "Moderator management is unavailable here until the app is published with the moderator list. Moderators set in the server configuration are unaffected.";
 
 const router = Router();
+router.use(apiRateLimit);
 
 function makeId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;

@@ -6,9 +6,11 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
 import { requireAuthorizedUser } from "../lib/requireAccountAccess";
+import { aiRateLimit } from "../middlewares/rateLimit";
 import { anthropic } from "@workspace/integrations-anthropic-ai";
 
 const router = Router();
+router.use(aiRateLimit);
 const ASSISTANT_REQUEST_COOLDOWN_MS = 1_000;
 const ASSISTANT_TIMEOUT_MS = 45_000;
 const activeAssistantUsers = new Set<string>();
