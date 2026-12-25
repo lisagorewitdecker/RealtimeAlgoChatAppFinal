@@ -188,6 +188,7 @@ packageExtensionsChecksum: sha256-Ma9cYwas7PdjZkW6X2fPnhlhbC6+uWu/LcWMQ7mJuNI=
 patchedDependencies:
   braces@3.0.3: 21f8975939350a32ea63e72385add32f9fcebf646dbd1f94f7cf8bdfe961de75
   deepmerge@4.3.1: 852ddcd398f2b15bdae4e4a63fa6750fbce92337809ef5765b26ea82e42950c5
+  domutils@3.2.2: f62ce68f4bd32b1f8c111f31ffd57c18bead2b5786a6b901942af019acf4b19f
   http-cache-semantics@4.3.0: 6939a2c11cd23bb55caebbaa976fdbaf202f05f1363554dbf6efeae4f590c20b
   typedoc@0.28.20: b288e454b12261b0aa9998d9eccd92bba45615f92c9469a29749285279810200
 
@@ -14061,7 +14062,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 5.0.3
-      domutils: 3.2.2
+      domutils: 3.2.2(patch_hash=f62ce68f4bd32b1f8c111f31ffd57c18bead2b5786a6b901942af019acf4b19f)
       nth-check: 2.1.1
 
   css-tree@1.1.3:
@@ -14209,7 +14210,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  domutils@3.2.2:
+  domutils@3.2.2(patch_hash=f62ce68f4bd32b1f8c111f31ffd57c18bead2b5786a6b901942af019acf4b19f):
     dependencies:
       dom-serializer: 2.0.0
       domelementtype: 2.3.0
