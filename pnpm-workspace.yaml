@@ -230,6 +230,8 @@ overrides:
 patchedDependencies:
   braces@3.0.3: patches/braces@3.0.3.patch
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
+  # domutils 4.1 fixes these upstream but drops isTag, which css-select 5/6 needs.
+  domutils@3.2.2: patches/domutils@3.2.2.patch
   http-cache-semantics@4.3.0: patches/http-cache-semantics@4.3.0.patch
   # TypeDoc still calls matchOne(), removed in minimatch 11.
   typedoc@0.28.20: patches/typedoc@0.28.20.patch
@@ -238,3 +240,11 @@ auditConfig:
     # Fixed by patches/deepmerge@4.3.1.patch; CI must run deepmergeSecurity.test.ts.
     # Remove when an upstream release replaces the backport.
     - GHSA-gcqx-w48m-w2h4
+    # Fixed by patches/domutils@3.2.2.patch; CI must run domutilsSecurity.test.ts.
+    # Remove when css-select accepts a patched domutils release.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
+    - GHSA-qx47-vpjg-465w
+    - GHSA-f3vc-4w2g-4762
+    - GHSA-5pwf-qwq7-cwxj
+    - GHSA-pvqx-4ghw-x6gp
