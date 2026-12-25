@@ -154,7 +154,14 @@ const appName = getAppName();
 
 function createStaticServer() {
   return http.createServer((req, res) => {
-    const url = new URL(req.url || "/", `http://${req.headers.host}`);
+    let url;
+    try {
+      url = new URL(req.url || "/", `http://${req.headers.host}`);
+    } catch {
+      res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+      res.end("Bad Request");
+      return;
+    }
     let pathname = url.pathname;
 
     if (basePath && pathname.startsWith(basePath)) {
