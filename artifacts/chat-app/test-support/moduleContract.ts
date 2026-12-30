@@ -241,10 +241,11 @@ const fs: FileSystem = require("node:fs");
  * package's name would read both as loads and demand that package on the
  * list, which would fail every run — see mockedPackageReport above for why.
  */
-type TypeScriptApi = typeof import("typescript");
-type SourceNode = import("typescript").Node;
+type TypeScriptApi = typeof import("typescript-classic");
+type SourceNode = import("typescript-classic").Node;
 
-const ts: TypeScriptApi = require("typescript");
+// TypeScript 7 no longer exposes the stable parser API used by this test helper.
+const ts: TypeScriptApi = require("typescript-classic");
 
 /**
  * What one node does when the file runs: nothing at all, a load this reader

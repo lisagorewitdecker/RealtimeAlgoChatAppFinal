@@ -80,7 +80,7 @@ export default function SandboxScreen() {
   const roomName = params.roomName ?? roomId;
   const { getToken, isLoaded, isSignedIn } = useAuth();
   const getTokenRef = React.useRef(getToken);
-  const webViewRef = React.useRef<WebView>(null);
+  const webViewRef = React.useRef<WebView<unknown>>(null);
   const [token, setToken] = useState<string | null>(null);
   const [servedHtml, setServedHtml] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -216,7 +216,7 @@ export default function SandboxScreen() {
           style: webFrameStyle,
         })
       ) : (
-        <WebView
+        <WebView<unknown>
           ref={webViewRef}
           source={{
             uri: url,
