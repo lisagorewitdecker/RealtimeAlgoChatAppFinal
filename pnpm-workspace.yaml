@@ -213,12 +213,15 @@ overrides:
   plist: "5.2.2"
   # Fix malformed surrogate handling in jsdom's HTML parser (GHSA-wp8c-jm64-5g84).
   parse5: "8.1.1"
-  node-forge: "1.4.5"
+  # 1.5.0 includes fixes for all known node-forge advisories.
+  node-forge: "1.5.0"
+  # fbjs (via react-native-web) pulls ua-parser-js; 1.0.42 fixes GHSA-xmcr-vgrj-vxj8.
+  ua-parser-js: "1.0.42"
   "glob@>=9.0.0": "14.0.9"
   "glob@7.2.3>minimatch": "3.1.5"
   # Bound globparts amplification without changing the callable minimatch 3 API (GHSA-g3hv-75wg-m249).
-  "minimatch@>=7.0.0 <11.0.1": "11.0.19"
-  "minimatch@>=11.0.0": "11.0.19"
+  "minimatch@>=7.0.0 <11.0.1": "11.0.25"
+  "minimatch@>=11.0.0": "11.0.25"
   cross-spawn: "7.1.2"
   engine.io: "6.6.13"
   "ws@>=7.0.0 <8.0.0": "7.5.16"
